@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Column Selection - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="step-indicator">
+            <div class="step completed">1. Upload Data</div>
+            <div class="step completed">2. Data Quality</div>
+            <div class="step completed">3. Preview Data</div>
+            <div class="step completed">4. Select Task</div>
+            <div class="step active">5. Select Columns</div>
+            <div class="step">6. Choose Algorithm</div>
+            <div class="step">7. Results</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Column Selection for {{ task_type|title }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Available Columns:</strong> {{ suitable_columns|join:", " }}
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.target_column.label_tag }}
+                        {{ form.target_column }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.columns_to_drop.label_tag }}
+                        {{ form.columns_to_drop }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Proceed to Model Training</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

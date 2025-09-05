@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Results History - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3>Previous Results</h3>
+            </div>
+            <div class="card-body">
+                {% if results %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Dataset</th>
+                                    <th>Task Type</th>
+                                    <th>Algorithm</th>
+                                    <th>Target Column</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in results %}
+                                <tr>
+                                    <td>{{ result.created_date|date:"M d, Y H:i" }}</td>
+                                    <td>{{ result.data_upload.filename }}</td>
+                                    <td>{{ result.task_type|title }}</td>
+                                    <td>{{ result.algorithm|title }}</td>
+                                    <td>{{ result.target_column }}</td>
+                                    <td>{{ result.score|floatformat:4 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p>No results found. <a href="{% url 'home' %}">Start your first prediction</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

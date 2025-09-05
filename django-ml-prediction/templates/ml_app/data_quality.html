@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Quality Check - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="step-indicator">
+            <div class="step completed">1. Upload Data</div>
+            <div class="step active">2. Data Quality</div>
+            <div class="step">3. Preview Data</div>
+            <div class="step">4. Select Task</div>
+            <div class="step">5. Select Columns</div>
+            <div class="step">6. Choose Algorithm</div>
+            <div class="step">7. Results</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Data Quality Issues Found</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h5>Data Quality Summary</h5>
+                    <ul>
+                        <li><strong>Total Rows:</strong> {{ data_upload.total_rows }}</li>
+                        <li><strong>Total Columns:</strong> {{ data_upload.total_columns }}</li>
+                        <li><strong>Missing Values:</strong> {{ data_upload.missing_values }}</li>
+                        <li><strong>Duplicate Rows:</strong> {{ data_upload.duplicate_rows }}</li>
+                    </ul>
+                </div>
+
+                <h4>How would you like to clean the data?</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.missing_value_strategy.label_tag }}
+                        {{ form.missing_value_strategy }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.drop_duplicates }}
+                        {{ form.drop_duplicates.label_tag }}
+                    </div>
+                    <button type="submit" class="btn btn-success">Clean Data</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

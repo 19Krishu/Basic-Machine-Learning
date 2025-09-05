@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Algorithm Selection - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="step-indicator">
+            <div class="step completed">1. Upload Data</div>
+            <div class="step completed">2. Data Quality</div>
+            <div class="step completed">3. Preview Data</div>
+            <div class="step completed">4. Select Task</div>
+            <div class="step completed">5. Select Columns</div>
+            <div class="step active">6. Choose Algorithm</div>
+            <div class="step">7. Results</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Select {{ task_type|title }} Algorithm</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.algorithm.label_tag }}
+                        {{ form.algorithm }}
+                    </div>
+                    <button type="submit" class="btn btn-success">Train Model</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

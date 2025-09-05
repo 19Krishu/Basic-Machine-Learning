@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Preview - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="step-indicator">
+            <div class="step completed">1. Upload Data</div>
+            <div class="step completed">2. Data Quality</div>
+            <div class="step active">3. Preview Data</div>
+            <div class="step">4. Select Task</div>
+            <div class="step">5. Select Columns</div>
+            <div class="step">6. Choose Algorithm</div>
+            <div class="step">7. Results</div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Dataset Overview</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>Shape:</strong> {{ shape.0 }} rows × {{ shape.1 }} columns</p>
+                <p><strong>Columns:</strong> {{ columns|join:", " }}</p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>First 20 Rows</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    {{ preview_data|safe }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Statistical Description</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    {{ description|safe }}
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'task_selection' %}" class="btn btn-primary btn-lg">Proceed to Task Selection</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

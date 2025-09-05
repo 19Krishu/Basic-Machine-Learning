@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Results - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="step-indicator">
+            <div class="step completed">1. Upload Data</div>
+            <div class="step completed">2. Data Quality</div>
+            <div class="step completed">3. Preview Data</div>
+            <div class="step completed">4. Select Task</div>
+            <div class="step completed">5. Select Columns</div>
+            <div class="step completed">6. Choose Algorithm</div>
+            <div class="step active">7. Results</div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Model Results</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Model Information</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>Algorithm:</strong> {{ algorithm|title }}</li>
+                            <li class="list-group-item"><strong>Task Type:</strong> {{ task_type|title }}</li>
+                            <li class="list-group-item"><strong>Target Column:</strong> {{ target_column }}</li>
+                            <li class="list-group-item"><strong>Primary Score:</strong> {{ score|floatformat:4 }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Performance Metrics</h5>
+                        <ul class="list-group list-group-flush">
+                            {% for metric, value in metrics.items %}
+                            <li class="list-group-item">
+                                <strong>{{ metric|title }}:</strong> {{ value|floatformat:4 }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Visualization</h3>
+            </div>
+            <div class="card-body">
+                {{ visualization|safe }}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'new_prediction' %}" class="btn btn-primary btn-lg me-3">Try Another Prediction</a>
+            <a href="{% url 'home' %}" class="btn btn-secondary btn-lg">Upload New Data</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

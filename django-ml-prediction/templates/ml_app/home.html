@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Data - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="step-indicator">
+            <div class="step active">1. Upload Data</div>
+            <div class="step">2. Data Quality</div>
+            <div class="step">3. Preview Data</div>
+            <div class="step">4. Select Task</div>
+            <div class="step">5. Select Columns</div>
+            <div class="step">6. Choose Algorithm</div>
+            <div class="step">7. Results</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Upload Your Dataset</h3>
+            </div>
+            <div class="card-body">
+                <p>Upload a CSV or XLSX file to start your machine learning prediction journey.</p>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.file.label_tag }}
+                        {{ form.file }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload File</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <h4>Supported Algorithms</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Regression</h5>
+                    <ul>
+                        <li>Linear Regression</li>
+                        <li>Multiple Linear Regression</li>
+                        <li>Polynomial Regression</li>
+                        <li>Lasso & Ridge Regression</li>
+                        <li>Ordinal Ridge</li>
+                        <li>XGBoost Regressor</li>
+                        <li>AdaBoost Regressor</li>
+                        <li>Gradient Boost Regressor</li>
+                        <li>KNN Regressor</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Classification</h5>
+                    <ul>
+                        <li>Logistic Regression</li>
+                        <li>Multinomial Logistic Regression</li>
+                        <li>Lasso & Ridge Logistic</li>
+                        <li>XGBoost Classifier</li>
+                        <li>AdaBoost Classifier</li>
+                        <li>Gradient Boost Classifier</li>
+                        <li>KNN Classifier</li>
+                        <li>Naive Bayes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

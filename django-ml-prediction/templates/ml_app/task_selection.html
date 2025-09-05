@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Task Selection - ML Prediction Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="step-indicator">
+            <div class="step completed">1. Upload Data</div>
+            <div class="step completed">2. Data Quality</div>
+            <div class="step completed">3. Preview Data</div>
+            <div class="step active">4. Select Task</div>
+            <div class="step">5. Select Columns</div>
+            <div class="step">6. Choose Algorithm</div>
+            <div class="step">7. Results</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Select Machine Learning Task</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Regression</h5>
+                                <p class="card-text">Predict continuous numerical values. Use when your target variable is numeric (e.g., price, temperature, sales amount).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Classification</h5>
+                                <p class="card-text">Predict categories or classes. Use when your target variable is categorical (e.g., spam/not spam, species, pass/fail).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.task_type.label_tag }}
+                        {{ form.task_type }}
+                    </div>
+                    <button type="submit" class="btn btn-info">Select Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
